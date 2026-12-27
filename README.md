@@ -122,14 +122,13 @@ propagation delay before expecting a changed schedule to run.
 
 `create = false` suppresses every resource and plans destruction of existing ones.
 Removing map entries removes those routes or domains. Changing ownership flags is
-not a way to relinquish state safely; use the [adoption guide](docs/UPGRADING.md).
+not a way to relinquish state safely; use the [adoption guide](docs/UPGRADING.md#taking-over-existing-resources).
 Flags and map keys must be known at plan time; account/zone IDs, secrets, and deployment
-version IDs may be unknown. No live infrastructure is used by the default tests.
+version IDs may be unknown.
 
 Outputs retain complete upstream resource objects. Singletons return null when
 unmanaged, maps return empty maps, and `version_id` is available without exposing
-version payloads. Formr currently does not fully trace singleton outputs using
-`one(...)`; its unused-result counts do not imply those attributes were removed.
+version payloads.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -190,9 +189,9 @@ version payloads. Formr currently does not fully trace singleton outputs using
 
 ## Contributing
 
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines,
-[UPGRADING.md](docs/UPGRADING.md) for adoption and acceptance checks,
-[architecture](docs/ARCHITECTURE.md) for ownership and omissions, and the [schema report](docs/SCHEMA.md) for provider fields.
+Read the [upgrade guide](docs/UPGRADING.md) before changing versions.
+See the [contribution guide](docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
+See [architecture](docs/ARCHITECTURE.md) for ownership and omissions, and the [schema report](docs/SCHEMA.md) for provider fields.
 
 ## Authors
 

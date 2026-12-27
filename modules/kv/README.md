@@ -100,9 +100,9 @@ Designate one owner for shared namespaces and coordinate state handoffs before r
 
 ## Contributing
 
-See [CONTRIBUTING.md](../../docs/CONTRIBUTING.md) for local checks and contribution guidelines,
-[UPGRADING.md](../../docs/UPGRADING.md) for adoption and acceptance checks,
-[architecture](../../docs/ARCHITECTURE.md) for ownership and omissions, and the [schema report](docs/SCHEMA.md) for provider fields.
+Read the [upgrade guide](../../docs/UPGRADING.md) before changing versions.
+See the [contribution guide](../../docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
+See [architecture](../../docs/ARCHITECTURE.md) for ownership and omissions, and the [schema report](docs/SCHEMA.md) for provider fields.
 
 ## Authors
 
