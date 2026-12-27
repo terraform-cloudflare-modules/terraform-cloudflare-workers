@@ -1,14 +1,12 @@
 # Adoption and verification
 
-This repository starts a new module API; it is not a state-compatible replacement
-for an existing `cloudflare_workers_script` wrapper. Run native CI and review release and Registry setup before publishing.
+The Worker API is incompatible with the state of an existing `cloudflare_workers_script` wrapper.
+Run native CI and review release settings before publishing.
 The matrix covers Terraform 1.8.5/1.16.6 and OpenTofu 1.11.14/1.13.1. Older OpenTofu mocks crash on null nested attributes.
 
 ## Ownership
 
-Use one owner for Worker metadata, one for the version/deployment pipeline, one for
-each route/domain, and one for the complete cron list. External code deployment can
-coexist with metadata ownership only if it does not write the same configuration.
+Review [upload and rollout ownership](ARCHITECTURE.md#upload-and-rollout) before adopting an existing Worker.
 Use `create_worker = false` to attach resources to an existing Worker by name.
 Importing metadata does not import versions, domains, routes, or schedules.
 
@@ -62,8 +60,8 @@ formr schema modules/kv -o modules/kv/docs/SCHEMA.md
 formr check modules/kv --report modules/kv/docs/SCHEMA.md
 ```
 
-For the existing raw snapshot, append `--schema-file secrets/schema.json` to these
-commands. This preserves the explicit missing-provenance diagnostic. Do not commit
+When using a saved schema, append `--schema-file secrets/schema.json` to these commands.
+Formr warns if the file lacks engine or provider versions. Do not commit
 the snapshot or credentials. Formr's `one(...)` tracing limitation can classify
 exported singleton attributes as unused; whole-object outputs preserve them.
 

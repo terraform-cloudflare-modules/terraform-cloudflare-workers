@@ -23,7 +23,7 @@ Assert observable behavior and compatibility guarantees instead of repeating imp
 Keep generated provider coverage in the [root report](SCHEMA.md) and [KV report](../modules/kv/docs/SCHEMA.md).
 Use the Formr commands in the [upgrade guide][upgrading] to regenerate and check the reports.
 Generated schema reports are excluded from Markdown lint because Formr controls their layout.
-Record provider limitations in [COVERAGE.md](COVERAGE.md).
+Document resource ownership and reasons for omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Documentation style
 

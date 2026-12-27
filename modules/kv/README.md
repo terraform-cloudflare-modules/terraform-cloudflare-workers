@@ -2,11 +2,8 @@
 
 Manage shared KV namespaces and small configuration entries independently of
 Worker deployment. Application data and bulk synchronization belong outside Terraform.
-This is a local, unpublished submodule.
 
 ## Usage
-
-From a calling root beside the `terraform-cloudflare-workers` checkout:
 
 ```hcl
 variable "account_id" {
@@ -15,7 +12,8 @@ variable "account_id" {
 }
 
 module "kv" {
-  source = "./terraform-cloudflare-workers/modules/kv"
+  source  = "terraform-cloudflare-modules/workers/cloudflare//modules/kv"
+  version = "~> 1.0"
 
   account_id = var.account_id
   namespaces = { configuration = { title = "Shared configuration" } }
@@ -103,8 +101,8 @@ Designate one owner for shared namespaces and coordinate state handoffs before r
 ## Contributing
 
 See [CONTRIBUTING.md](../../docs/CONTRIBUTING.md) for local checks and contribution guidelines,
-[UPGRADING.md](../../docs/UPGRADING.md) for adoption and acceptance checks, and the generated
-[schema report](docs/SCHEMA.md) for provider coverage.
+[UPGRADING.md](../../docs/UPGRADING.md) for adoption and acceptance checks,
+[architecture](../../docs/ARCHITECTURE.md) for ownership and omissions, and the [schema report](docs/SCHEMA.md) for provider fields.
 
 ## Authors
 

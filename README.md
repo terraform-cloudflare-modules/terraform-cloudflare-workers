@@ -5,10 +5,6 @@ and cron schedules. A separate [KV submodule](modules/kv) owns shared namespaces
 configuration entries. Each root call manages one Worker; use multiple calls for
 independently deployed services and pass their names through service bindings.
 
-This is a local, unpublished implementation. The example below assumes this
-repository is checked out as `terraform-cloudflare-workers` beside the calling root.
-A GitHub repository and Registry publication have not been configured.
-
 ## Usage
 
 ```hcl
@@ -18,7 +14,8 @@ variable "account_id" {
 }
 
 module "worker" {
-  source = "./terraform-cloudflare-workers"
+  source  = "terraform-cloudflare-modules/workers/cloudflare"
+  version = "~> 1.0"
 
   account_id        = var.account_id
   name              = "status-endpoint"
@@ -72,9 +69,6 @@ existing versions. Percentages must total 100. Upload is required when referenci
 `current`; deployments using only external IDs do not require `create_version`.
 Only one owner should write a Worker's traffic allocation, including external CI.
 
-Provider versions are immutable: changes to version settings create a new version.
-The module creates a replacement before removing its old version resource, and
-routes, domains, and schedules wait for configured version/deployment resources.
 `force` settings remain optional: review their provider semantics before using them
 to bypass reference or rollback checks. Version deletion and active-version
 retention are governed by the provider/API; test rollout and rollback in a test account.
@@ -99,8 +93,7 @@ with content type `text/plain`.
 
 Durable Object `exports` and `migrations` are mutually exclusive. They describe
 stateful lifecycle operations; class deletion or transfer requires a coordinated
-migration, not just a code rename. Container bindings do not provision container
-infrastructure. See [coverage and boundaries](docs/COVERAGE.md).
+migration, not just a code rename.
 
 The entire `script` input and `version` output are sensitive because binding text,
 keys, and asset tokens can contain secrets. Terraform state still stores them and
@@ -113,7 +106,6 @@ unmarked caller output.
 `routes` and `domains` are maps with stable Terraform keys. Their values may include
 unknown zone IDs. A route's `bypass = true` omits its script, creating an exclusion;
 other routes attach to this Worker. Patterns retain their exact spelling.
-Routes require appropriate existing DNS and proxying, which belong to the DNS module.
 
 Custom domains attach the hostname to this Worker and select their zone through
 exactly one of `zone_id` or `zone_name`. Cloudflare manages the corresponding custom
@@ -199,8 +191,8 @@ version payloads. Formr currently does not fully trace singleton outputs using
 ## Contributing
 
 See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines,
-[UPGRADING.md](docs/UPGRADING.md) for adoption and acceptance checks, and the generated
-[schema report](docs/SCHEMA.md) for provider coverage.
+[UPGRADING.md](docs/UPGRADING.md) for adoption and acceptance checks,
+[architecture](docs/ARCHITECTURE.md) for ownership and omissions, and the [schema report](docs/SCHEMA.md) for provider fields.
 
 ## Authors
 

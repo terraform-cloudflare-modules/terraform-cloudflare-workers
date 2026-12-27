@@ -70,7 +70,7 @@ A person has to be able to read and audit everything here.
 
 - The root holds the public module in `main.tf`, `locals.tf`, `variables.tf`, `outputs.tf` and `versions.tf`.
 - `.github/` holds CI, linter settings, dependency updates, ownership and issue templates.
-- `docs/` holds contributor and upgrade guidance, planned work and the generated provider report in `SCHEMA.md`.
-- `modules/kv/` owns shared namespaces and entries. It has its own tests and schema report. See `docs/COVERAGE.md` for product boundaries.
+- `docs/` holds contributor and upgrade guidance, planned work, resource ownership in `ARCHITECTURE.md` and the generated `SCHEMA.md`.
+- `modules/kv/` owns shared namespaces and entries. It has its own tests and schema report.
 - `examples/basic/` deploys a local script. `examples/full/` composes a Worker with KV. `examples/modules/kv/` shows namespace and entry options.
 - Both test suites use `tests/fixtures/unknown/` to check resource addresses with computed values.
