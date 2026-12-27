@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 
 export class Counter extends DurableObject {
   async fetch() {
-    const count = (await this.ctx.storage.get("count") ?? 0) + 1;
+    const count = ((await this.ctx.storage.get("count")) ?? 0) + 1;
     await this.ctx.storage.put("count", count);
     return new Response(String(count));
   }
