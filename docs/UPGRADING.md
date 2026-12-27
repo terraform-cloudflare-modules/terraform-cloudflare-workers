@@ -1,9 +1,8 @@
 # Adoption and verification
 
 This repository starts a new module API; it is not a state-compatible replacement
-for an existing `cloudflare_workers_script` wrapper. No remote repository or module
-publication is assumed. Create/connect the approved GitHub repository separately,
-run native CI, and review release and Registry setup before publishing.
+for an existing `cloudflare_workers_script` wrapper. Run native CI and review release and Registry setup before publishing.
+The matrix covers Terraform 1.8.5/1.16.6 and OpenTofu 1.11.14/1.13.1. Older OpenTofu mocks crash on null nested attributes.
 
 ## Ownership
 
@@ -50,6 +49,9 @@ OpenTofu. Initialize the root and `modules/kv`, then run `terraform test` in eac
 the equivalent `tofu` commands are supported. CI also validates examples and fixtures.
 No cloud credentials or live resources are needed for native mock tests, but the
 provider executable must be able to start its local plugin socket.
+
+Update the README tables with `terraform-docs -c .github/linters/.terraform-docs.yml .`
+and repeat with `modules/kv` in place of the final `.`.
 
 Generate and check the Formr reports with a fresh provider schema:
 
