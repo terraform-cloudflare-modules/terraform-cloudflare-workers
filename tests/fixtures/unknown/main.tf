@@ -2,7 +2,7 @@ resource "terraform_data" "upstream" {
   input = {
     account_id = "0123456789abcdef0123456789abcdef"
     zone_id    = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-    secret     = "unknown-until-apply"
+    secret     = "fake token"
     cron       = "0 * * * *"
   }
 }
